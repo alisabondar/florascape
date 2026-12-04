@@ -19,8 +19,10 @@ export function albumId(result: StoredPlannerResult): string {
 export function albumTitle(result: StoredPlannerResult): string {
   const input = result.plannerInput;
   const kinds = result.plan ? new Set(result.plan.layout.plants.map((plant) => plant.name.toLowerCase())).size : 0;
-  const areas = input?.gardenType === "in_ground" ? "in-ground plot" : `${input?.units.length ?? 0} ${input?.gardenTypeLabel?.toLowerCase() || "areas"}`;
-  return [input?.zipCode, areas, kinds ? `${kinds} plants` : ""].filter(Boolean).join(" · ") || "Garden album";
+  const count = input?.units.length ?? 0;
+  const noun = input?.gardenType === "raised_beds" ? "raised bed" : input?.gardenType === "containers" ? "container" : "area";
+  const areas = input?.gardenType === "in_ground" ? "in-ground plot" : `${count} ${noun}${count === 1 ? "" : "s"}`;
+  return [input?.zipCode, areas, kinds ? `${kinds} plant${kinds === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ") || "Garden album";
 }
 
 /** Adds or updates the album for this plan (it moves to the front), keeping at most 12. */

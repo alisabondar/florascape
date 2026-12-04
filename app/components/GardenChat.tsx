@@ -52,7 +52,8 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
       return;
     }
     const userMessage: ChatMessage = { id: newMessageId(), role: "user", text };
-    recordProgress({ kind: "chat-question", key: `chat:${userMessage.id}` });
+    // XP only for questions that got a real answer, not for "unavailable" notices.
+    const award = () => recordProgress({ kind: "chat-question", key: `chat:${userMessage.id}` });
     const withQuestion = [...messages, userMessage];
     onMessagesChange(withQuestion);
     setDraft("");
@@ -63,6 +64,7 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
         ...withQuestion,
         { id: newMessageId(), role: "assistant", text: local.text, source: "plan", suggestions: [] },
       ]);
+      award();
       return;
     }
 
@@ -78,16 +80,18 @@ export default function GardenChat({ plan, climate, messages, onMessagesChange, 
         }),
       });
       const data: ChatApiResponse = await response.json().catch(() => ({}));
+      const answered = response.ok && Boolean(data.reply) && !data.unavailable && !data.rateLimited;
       onMessagesChange([
         ...withQuestion,
         {
           id: newMessageId(),
           role: "assistant",
           text: data.reply || data.error || "Something went wrong. Please try again.",
-          source: data.unavailable || data.rateLimited || !response.ok ? "notice" : "ai",
+          source: answered ? "ai" : "notice",
           suggestions: Array.isArray(data.suggestions) ? (data.suggestions as SwapSuggestion[]) : [],
         },
       ]);
+      if (answered) award();
     } catch {
       onMessagesChange([
         ...withQuestion,

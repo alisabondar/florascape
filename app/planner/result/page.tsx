@@ -572,14 +572,11 @@ export default function PlannerResultPage() {
                         },
                       ]}
                     />
-                    {/* The garden helper needs an AI provider, which isn't hooked up yet: shown faded and inert. */}
-                    <div className="coming-soon no-print" inert aria-label="Ask about my garden, coming soon">
-                      <span className="coming-soon-badge px">Coming soon</span>
+                    <div className="garden-helper no-print">
                       <GardenChat
                         plan={plan}
                         climate={result.climate || null}
-                        // No past replies (e.g. "AI unavailable" notices) while the helper is coming soon.
-                        messages={[]}
+                        messages={result.chat || []}
                         onMessagesChange={handleChatMessagesChange}
                         onApplySwap={handleSwapPlant}
                       />

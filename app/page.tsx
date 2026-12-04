@@ -4,6 +4,7 @@ import GardenDiorama from "./components/GardenDiorama";
 import NavAlbumsLink from "./components/albums/NavAlbumsLink";
 import LevelBadge from "./components/progress/LevelBadge";
 import AlbumShelf from "./components/albums/AlbumShelf";
+import BackupBar from "./components/albums/BackupBar";
 import PixelSprite from "./components/PixelSprite";
 import { createExampleGardenPlan } from "../lib/garden-plan";
 import { findPlantFacts } from "../lib/plant-facts";
@@ -132,9 +133,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Saved plans on this device; renders nothing until there's one. */}
+        {/* Saved plans on this device (the shelf renders nothing until there's one), plus backup/restore. */}
         <div className="container home-albums" id="albums">
           <AlbumShelf />
+          <BackupBar />
         </div>
 
 

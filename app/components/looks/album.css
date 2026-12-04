@@ -409,7 +409,8 @@
 .look-album .notes-panel:focus-visible { outline: 3px solid var(--al-gold); outline-offset: 2px; }
 /* Sections inside a tab drop their own card frame and number; the tab names them. */
 .look-album .notes-panel > .result-content-section { margin: 0; border: 0; box-shadow: none; background: transparent; }
-.look-album .notes-panel .result-section-heading > span { display: none; }
+.look-album .notes-panel .result-section-heading > span,
+.look-album .garden-helper .result-section-heading > span { display: none; }
 
 @media (max-width: 900px) {
   .look-album .album-binder { grid-template-columns: minmax(0, 1fr); }
@@ -452,13 +453,7 @@
 .album-totals .album-section-title { color: var(--al-ink); }
 .album-totals .album-section-title { margin-top: 0; }
 
-/* Features that aren't available yet: faded, not interactive, with a badge. */
-.coming-soon { position: relative; margin-top: 28px; }
-.coming-soon > :not(.coming-soon-badge) { opacity: 0.45; filter: grayscale(0.6); pointer-events: none; user-select: none; }
-.coming-soon-badge {
-  position: absolute; top: 14px; right: 18px; z-index: 1; padding: 3px 10px; border-radius: 4px;
-  background: var(--al-gold); color: var(--al-ink); border: 2px solid var(--al-ink); font-size: 0.8rem;
-}
+.garden-helper { margin-top: 28px; }
 
 /* Header on top, sketch below across the whole page, so the garden has room to draw big. */
 .look-album .album-binder.album-binder-stacked { grid-template-columns: minmax(0, 1fr); }
@@ -469,4 +464,12 @@
 @media (max-width: 760px) {
   .look-album .album-binder-stacked .album-page-left,
   .look-album .album-binder-stacked .album-page-right { padding: 22px 18px; }
+}
+
+/* Garden helper on phones: the question gets its own full-width row. */
+@media (max-width: 560px) {
+  .look-album .garden-chat-form { flex-wrap: wrap; }
+  .look-album .garden-chat-form input { flex: 1 1 100%; }
+  .look-album .garden-chat-form .garden-chat-count { margin-right: auto; }
+  .look-album .garden-chat-form button[type="submit"] { flex: 0 0 auto; width: auto; }
 }

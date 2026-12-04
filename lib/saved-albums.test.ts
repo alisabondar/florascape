@@ -23,7 +23,7 @@ function result(generatedAt: string): StoredPlannerResult {
 
 describe("saved albums", () => {
   test("titles summarize the inputs and plant count", () => {
-    expect(albumTitle(result("a"))).toMatch(/^80205 · 1 raised beds · \d+ plants$/);
+    expect(albumTitle(result("a"))).toMatch(/^80205 · 1 raised bed · \d+ plants?$/);
   });
 
   test("saving the same plan updates it in place at the front; at most 12 are kept", () => {

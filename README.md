@@ -48,7 +48,7 @@ GROQ_MODEL=
 OPENROUTER_API_KEY=
 OPENROUTER_MODEL=
 
-# The garden helper's AI route stays closed unless this is "on"
+# Set to "off" to close the garden helper's AI route
 FLORASCAPE_CHAT=
 ```
 
@@ -87,10 +87,10 @@ Providers are tried in order: Gemini, Groq, then OpenRouter. With none configure
 - The **Neighbor check** lists commonly recommended pairings and conflicts among plants sharing an area, from the curated `lib/companions.json` table.
 - The **Shopping list** shows seeds to sow (with a germination buffer) or nursery starts to buy, plus soil-mix and compost volumes per area with an estimated bag count.
 - **Crop rotation**: save each season's plan on this device (up to 8, in `localStorage`). The next plan is checked against the most recent other season, area by area (matched by name), and flags crops returning to the same rotation group (fruiting → legume → leafy → root). Each flagged area recommends the next group and offers one-click swaps from its alternatives.
-- **Ask about my garden** (shown as *Coming soon* in the app for now; its `/api/garden-chat` route returns 404 unless `FLORASCAPE_CHAT=on`) answers follow-up questions. "When / how far apart / how many" questions about a plant in the guide are answered straight from the plan with no AI call; other questions go to the same AI providers with a compact plan summary, and suggested swaps appear as one-click buttons. Replies are cached for an hour, each client is limited to 20 AI questions per 10 minutes (500 a day across the site), and the chat shows a friendly notice when no provider is available.
+- **Ask about my garden** answers follow-up questions. "When / how far apart / how many" questions about a plant in the guide are answered straight from the plan with no AI call; other questions go to the same AI providers with a compact plan summary, and suggested swaps appear as one-click buttons. Replies are cached for an hour, each client is limited to 20 AI questions per 10 minutes (500 a day across the site), and the chat shows a friendly notice when no provider is available. Set `FLORASCAPE_CHAT=off` to close the AI route.
 - Print the album, garden, planting guide, tips, neighbor check, and shopping list as a compact landscape plan.
 
-Planner state is stored in `sessionStorage`, and saved albums, progress, and saved seasons for crop rotation are stored in `localStorage` on this device only; there are no accounts.
+Planner state is stored in `sessionStorage`, and saved albums, progress, and saved seasons for crop rotation are stored in `localStorage` on this device only; there are no accounts. **Download backup** on the homepage saves all of it to a JSON file, and **Restore from file** loads it on another browser or device (`lib/backup.ts`).
 
 ## Reliability
 

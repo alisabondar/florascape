@@ -104,3 +104,38 @@
 @media (max-width: 560px) {
   .nav-albums-link { display: none; }
 }
+
+/* Backup / restore, under the shelf on the homepage. */
+.backup-bar {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  color: var(--al-page);
+  font-size: 0.9rem;
+}
+
+.backup-bar p { margin: 0; }
+
+.backup-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.backup-bar-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 2px solid var(--al-ink);
+  border-radius: 20px;
+  background: var(--al-paper);
+  color: var(--al-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.backup-bar-actions button:hover { background: var(--al-gold); }
+.backup-bar-actions button:focus-visible { outline: 3px solid var(--al-gold); outline-offset: 2px; }
+
+.backup-bar-status { flex-basis: 100%; min-height: 1.2em; }
+.backup-bar-status.ok { color: #cfe8c0; }
+.backup-bar-status.error { color: #ffc9b8; }

@@ -1893,7 +1893,7 @@ a {
   cursor: default;
 }
 
-.planner-progress button span {
+.planner-progress button .px {
   display: inline-grid;
   place-items: center;
   width: 1.4rem;
@@ -1909,7 +1909,7 @@ a {
   color: #3d5a32;
 }
 
-.planner-progress li.reachable button span {
+.planner-progress li.reachable button .px {
   background: #cfe0c3;
 }
 
@@ -1919,7 +1919,7 @@ a {
   font-weight: 600;
 }
 
-.planner-progress li.current button span {
+.planner-progress li.current button .px {
   background: #3d5a32;
   color: #fff;
 }

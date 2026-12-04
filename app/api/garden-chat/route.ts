@@ -8,7 +8,7 @@ import type { ClimateContext, GardenPlan } from "../../../lib/types";
 
 export async function POST(request: Request) {
   if (!chatEnabled()) {
-    return NextResponse.json({ error: "The garden helper is coming soon." }, { status: 404 });
+    return NextResponse.json({ error: "The garden helper is turned off." }, { status: 404 });
   }
 
   let payload: unknown;

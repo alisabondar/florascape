@@ -8,8 +8,7 @@ export function climateEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.FLORASCAPE_CLIMATE !== "off";
 }
 
-// The garden helper is shown as "Coming soon", so its AI route stays closed unless
-// FLORASCAPE_CHAT=on, which keeps strangers from spending AI quota on it directly.
+// FLORASCAPE_CHAT=off closes the garden helper's AI route (it is open by default).
 export function chatEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
-  return env.FLORASCAPE_CHAT === "on";
+  return env.FLORASCAPE_CHAT !== "off";
 }

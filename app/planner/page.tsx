@@ -457,7 +457,7 @@ function PlannerForm() {
                           aria-current={index === step ? "step" : undefined}
                         >
                           <span className="px" aria-hidden="true">{index + 1}</span>
-                          {item.title}
+                          <span className="planner-step-label">{item.title}</span>
                         </button>
                       </li>
                     ))}

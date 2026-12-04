@@ -49,10 +49,13 @@ test("Shuffle Plants changes the plants", async ({ page }) => {
   await expect.poll(() => groupNames(page)).not.toEqual(before);
 });
 
-test("the garden helper is shown as coming soon and can't be used", async ({ page }) => {
+test("the garden helper answers a plan question without AI", async ({ page }) => {
   await planGarden(page);
-  await expect(page.locator(".coming-soon-badge")).toHaveText(/coming soon/i);
-  await expect(page.locator(".coming-soon")).toHaveAttribute("inert", "");
+  const helper = page.locator(".garden-helper");
+  await expect(helper.locator("[inert]")).toHaveCount(0);
+  await helper.getByRole("textbox").fill("How many plants are in my garden?");
+  await helper.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(helper.locator(".garden-chat-message.assistant")).toHaveCount(1);
 });
 
 test("Add to calendar downloads an .ics file", async ({ page }) => {
@@ -64,6 +67,27 @@ test("Add to calendar downloads an .ics file", async ({ page }) => {
   const contents = await readFile(await download.path(), "utf8");
   expect(contents.startsWith("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n")).toBe(true);
   expect(contents).toContain("BEGIN:VEVENT");
+});
+
+test("a backup file brings saved albums back", async ({ page }) => {
+  await planGarden(page);
+  await page.goto("/");
+  await expect(page.locator(".album-shelf-item")).toHaveCount(1);
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download backup" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^florascape-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  const backup = JSON.parse(await readFile(await download.path(), "utf8"));
+  expect(Object.keys(backup.data)).toContain("florascape_albums");
+
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.locator(".album-shelf-item")).toHaveCount(0);
+
+  await page.getByLabel("Backup file to restore").setInputFiles(await download.path());
+  await expect(page.getByRole("status").filter({ hasText: "Backup restored" })).toBeVisible();
+  await expect(page.locator(".album-shelf-item")).toHaveCount(1);
 });
 
 test("the album's bed editor swaps a plant and both garden views follow", async ({ page }) => {
